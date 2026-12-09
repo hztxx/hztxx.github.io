@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import DogMascot from '../components/DogMascot.astro';
+import Live2DMascot from '../components/Live2DMascot.astro';
+import { SITE, MASCOT } from '../data/site';
+
+interface Props {
+  /** 页面标题；首页传站点标题 */
+  title?: string;
+  description?: string;
+  ogType?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, SITE.url).href;
+const pageTitle = title === SITE.title ? title : `${title} · ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang={SITE.lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/atom+xml" title={SITE.title} href="/atom.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="author" content={SITE.author} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+
+    <script is:inline>
+      // 主题偏好必须在首帧前定好，否则会闪一下白屏
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : '';
+          var fromUrl = new URLSearchParams(location.search).get('theme');
+          if (fromUrl === 'light' || fromUrl === 'dark') theme = fromUrl;
+          if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          /* 隐私模式下 localStorage 可能不可用，忽略 */
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <SiteHeader pathname={pathname} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    {MASCOT === 'dog' && <DogMascot />}
+    {MASCOT === 'live2d' && <Live2DMascot />}
+
+    <!-- 图库灯箱：点击任意 [data-caption] 链接时打开 -->
+    <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+      <button class="close" type="button" data-close aria-label="关闭">×</button>
+      <figure style="margin:0;display:flex;flex-direction:column;align-items:center">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-cap"></figcaption>
+      </figure>
+    </dialog>
+
+    <script>
+      const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+      const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const cap = document.getElementById('lightbox-cap');
+
+      function close() {
+        dialog?.close();
+      }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        if (!target) return;
+
+        if (target.closest('[data-close]')) {
+          close();
+          return;
+        }
+
+        const link = target.closest<HTMLAnchorElement>('a[data-caption]');
+        if (!link || !dialog || !img) return;
+
+        const source = link.querySelector('img');
+        if (!source) return;
+
+        event.preventDefault();
+        img.src = link.getAttribute('href') ?? source.src;
+        img.alt = source.alt;
+        if (cap) cap.textContent = link.dataset.caption ?? source.alt;
+        dialog.showModal();
+      });
+
+      // 点背景关掉
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) close();
+      });
+
+      // Esc 由浏览器原生处理，这里只兜底清空
+      dialog?.addEventListener('close', () => {
+        if (img) img.src = '';
+      });
+    </script>
+  </body>
+</html>

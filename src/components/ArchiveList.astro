@@ -1,0 +1,42 @@
+---
+import type { YearGroup } from '../lib/posts';
+import { fmtDate, postPath, readingMinutes } from '../lib/posts';
+
+interface Props {
+  groups: YearGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+{
+  groups.map((group) => (
+    <section class="year-block" id={`year-${group.year}`}>
+      <div class="year-label">
+        <h2>{group.year}</h2>
+        <span>{group.posts.length} 篇</span>
+      </div>
+
+      {group.months.map((month) => (
+        <div class="month-block">
+          <div class="month-label">
+            {month.label} · {month.posts.length}
+          </div>
+          <ul class="archive-list">
+            {month.posts.map((post) => (
+              <li>
+                <a class="archive-row" href={postPath(post)}>
+                  <time datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date).slice(5)}</time>
+                  <span class="title">{post.data.title}</span>
+                  <span class="row-tags">
+                    {post.data.tags.join(' · ')} / {readingMinutes(post)} 分钟
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))
+}

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+
+const links = [
+  {
+    name: 'GitHub',
+    url: SITE.github,
+    desc: '代码和这个博客的源码',
+    tag: 'GH',
+  },
+  {
+    name: 'Astro',
+    url: 'https://astro.build',
+    desc: '构建这个站点用的框架',
+    tag: 'AS',
+  },
+  {
+    name: 'GitHub Pages',
+    url: 'https://docs.github.com/pages',
+    desc: '静态站点的托管与部署',
+    tag: 'GP',
+  },
+  {
+    name: 'MDN Web Docs',
+    url: 'https://developer.mozilla.org',
+    desc: '前端问题最后的答案',
+    tag: 'MD',
+  },
+  {
+    name: 'RSS',
+    url: '/atom.xml',
+    desc: '不依赖算法的订阅方式',
+    tag: 'RS',
+  },
+];
+---
+
+<Base title="友链" description="常去的几个地方，以及交换友链的说明。">
+  <div class="wrap page-body">
+    <header class="page-head">
+      <h1>友链</h1>
+      <p class="desc">一些常去的地方。它们比导航站安静，比收藏夹可靠。</p>
+    </header>
+
+    <div class="link-grid">
+      {
+        links.map((link) => (
+          <a class="link-card" href={link.url} rel="noopener" target="_blank">
+            <span class="ico" aria-hidden="true">
+              {link.tag}
+            </span>
+            <span class="txt">
+              <strong>{link.name}</strong>
+              <span>{link.desc}</span>
+            </span>
+            <span class="ext" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="prose prose-page">
+      <h2>交换友链</h2>
+      <p>
+        如果你也有一个认真在写的博客，欢迎来交换友链。把下面这段信息发给我，或者直接在本站仓库开一个 issue：
+      </p>
+      <pre><code>名称：你的站名
+链接：https://example.com
+简介：一句话说明你在写什么</code></pre>
+      <p>
+        我的信息是：名称 <strong>{SITE.author}</strong>，链接
+        <a href={SITE.url}>{SITE.url.replace(/^https?:\/\//, '')}</a>，简介「{SITE.subtitle}」。
+      </p>
+      <p>会优先收录原创内容多、长期更新的站点；纯采集站和无法访问的站点就不放了，抱歉。</p>
+    </div>
+  </div>
+</Base>

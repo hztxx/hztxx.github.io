@@ -1,0 +1,411 @@
+---
+// 原创金毛看板娘：坐着、会摇尾巴、点一下会说话。
+// 点右上角 × 可以收起，24 小时内不再出现。
+---
+
+<div class="mascot" id="mascot">
+  <div class="mascot-bubble" id="dog-bubble">
+    <span id="dog-text"></span>
+  </div>
+
+  <button class="mascot-dog" id="dog" type="button" aria-label="和金毛打个招呼">
+    <svg viewBox="0 0 200 200" role="img" aria-label="一只坐着的小金毛">
+      <!-- 毛茸茸的大尾巴 -->
+      <g class="tail">
+        <path
+          d="M136 178 C160 192 188 190 196 175 C200 167 196 159 188 157"
+          fill="none"
+          stroke="#e0a34c"
+          stroke-width="18"
+          stroke-linecap="round"></path>
+        <path
+          d="M196 176 C200 168 196 160 188 158"
+          fill="none"
+          stroke="#f6cf8b"
+          stroke-width="17"
+          stroke-linecap="round"></path>
+      </g>
+
+      <!-- 地面阴影 -->
+      <ellipse cx="100" cy="191" rx="44" ry="6" fill="#000" opacity=".07"></ellipse>
+
+      <!-- 身体 -->
+      <path d="M56 188 C50 150 64 110 100 110 C136 110 150 150 144 188 Z" fill="#eab258"></path>
+      <path
+        d="M100 126 C118 126 130 146 130 168 C130 181 116 188 100 188 C84 188 70 181 70 168 C70 146 82 126 100 126 Z"
+        fill="#fdf3dc"></path>
+      <ellipse cx="80" cy="187" rx="15" ry="8.5" fill="#fdf3dc"></ellipse>
+      <ellipse cx="120" cy="187" rx="15" ry="8.5" fill="#fdf3dc"></ellipse>
+      <g fill="none" stroke="#ead3b3" stroke-width="1.4" stroke-linecap="round">
+        <path d="M74 190 v -5"></path>
+        <path d="M80 191 v -6"></path>
+        <path d="M86 190 v -5"></path>
+        <path d="M114 190 v -5"></path>
+        <path d="M120 191 v -6"></path>
+        <path d="M126 190 v -5"></path>
+      </g>
+
+      <g class="head-group">
+        <!-- 头 -->
+        <path
+          d="M100 31 C130 31 152 53 152 82 C152 107 130 122 100 122 C70 122 48 107 48 82 C48 53 70 31 100 31 Z"
+          fill="#eab258"></path>
+
+        <!-- 额头的一撮毛 -->
+        <path d="M93 33 C96 26 104 26 107 33 C103 30 97 30 93 33 Z" fill="#f6cf8b" opacity=".95"></path>
+
+        <!-- 两侧垂下来的长耳朵 -->
+        <path
+          d="M65 50 C52 54 44 68 44 85 C44 100 48 112 57 113 C65 114 69 104 68 92 C67 78 69 62 71 50 Z"
+          fill="#dfa049"></path>
+        <path
+          d="M58 62 C50 70 47 82 47 94 C47 104 50 109 54 108 C58 107 59 100 58 91 C57 79 59 70 60 62 Z"
+          fill="#c78a39"
+          opacity=".2"></path>
+        <path
+          d="M135 50 C148 54 156 68 156 85 C156 100 152 112 143 113 C135 114 131 104 132 92 C133 78 131 62 129 50 Z"
+          fill="#dfa049"></path>
+        <path
+          d="M142 62 C150 70 153 82 153 94 C153 104 150 109 146 108 C142 107 141 100 142 91 C143 79 141 70 140 62 Z"
+          fill="#c78a39"
+          opacity=".2"></path>
+
+        <!-- 浅色的口鼻与下巴 -->
+        <ellipse cx="100" cy="108" rx="22" ry="14.5" fill="#f8e9cd"></ellipse>
+
+        <!-- 眉点 -->
+        <ellipse cx="84" cy="65" rx="6.2" ry="4" fill="#f6cf8b" opacity=".85"></ellipse>
+        <ellipse cx="116" cy="65" rx="6.2" ry="4" fill="#f6cf8b" opacity=".85"></ellipse>
+
+        <!-- 眼睛 -->
+        <circle cx="84" cy="79" r="5.6" fill="#3a2a1e"></circle>
+        <circle cx="86.2" cy="76.8" r="1.85" fill="#fff"></circle>
+        <circle cx="116" cy="79" r="5.6" fill="#3a2a1e"></circle>
+        <circle cx="118.2" cy="76.8" r="1.85" fill="#fff"></circle>
+
+        <!-- 鼻子 -->
+        <ellipse cx="100" cy="90" rx="7.4" ry="5.8" fill="#3a2a1e"></ellipse>
+        <ellipse cx="97.8" cy="88.2" rx="2" ry="1.3" fill="#fff" opacity=".5"></ellipse>
+
+        <!-- 嘴和吐出来的舌头 -->
+        <g fill="none" stroke="#3a2a1e" stroke-width="2.2" stroke-linecap="round">
+          <path d="M100 96 V 100"></path>
+          <path d="M100 100 C96 106 90 105 87.5 101"></path>
+          <path d="M100 100 C104 106 110 105 112.5 101"></path>
+        </g>
+        <path d="M94 103 C94 111 97 115 100 115 C103 115 106 111 106 103 Z" fill="#ec8b86"></path>
+        <path
+          d="M100 105 V 112"
+          stroke="#d9736e"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          opacity=".5"></path>
+
+        <!-- 腮红 -->
+        <ellipse cx="78" cy="103" rx="7" ry="4.5" fill="#ef8f8f" opacity=".3"></ellipse>
+        <ellipse cx="122" cy="103" rx="7" ry="4.5" fill="#ef8f8f" opacity=".3"></ellipse>
+      </g>
+    </svg>
+  </button>
+
+  <button class="mascot-close" id="dog-close" type="button" aria-label="收起金毛" title="收起（24 小时内不再出现）">
+    ×
+  </button>
+</div>
+
+<script>
+  const mascot = document.getElementById('mascot');
+
+  if (mascot) {
+    const dog = document.getElementById('dog');
+    const bubble = document.getElementById('dog-bubble');
+    const text = document.getElementById('dog-text');
+    const closeBtn = document.getElementById('dog-close');
+
+    const HIDE_KEY = 'dog-hidden-at';
+    const HIDE_MS = 24 * 60 * 60 * 1000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let hiddenAt = 0;
+    try {
+      hiddenAt = Number(localStorage.getItem(HIDE_KEY)) || 0;
+    } catch {
+      /* 隐私模式忽略 */
+    }
+
+    if (Date.now() - hiddenAt < HIDE_MS) {
+      mascot.remove();
+    } else {
+      const LINES = [
+        '汪！金毛最擅长的事，就是陪你写代码。',
+        '这个博客是用 Astro 搭的。',
+        '尾巴摇一摇，bug 走开。',
+        '第一次当看板娘，请多指教。',
+        '点点右上角，有浅色模式。',
+        '写博客的秘诀：先写，再改。',
+        '去归档页翻翻旧文章吧。',
+        '喂，别把咖啡洒在键盘上。',
+        '读到这里的你，记得眨眨眼。',
+        '我在这儿，不吵你。',
+      ];
+
+      let hideTimer = 0;
+      let pokeTimer = 0;
+
+      const pick = () => LINES[Math.floor(Math.random() * LINES.length)];
+
+      function say(message: string, duration = 4200) {
+        if (!bubble || !text) return;
+        text.textContent = message;
+        bubble.classList.add('is-on');
+        window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(() => bubble?.classList.remove('is-on'), duration);
+      }
+
+      function greeting() {
+        const hour = new Date().getHours();
+        if (hour < 6) return '这么晚还在？早点睡吧。';
+        if (hour < 11) return '早上好，汪！';
+        if (hour < 14) return '中午了，记得吃饭。';
+        if (hour < 18) return '下午好，继续加油。';
+        if (hour < 23) return '晚上好，今天写了点什么？';
+        return '夜深了，别熬太久。';
+      }
+
+      dog?.addEventListener('click', () => {
+        say(pick(), 3800);
+        mascot.classList.remove('is-poke');
+        // 强制回流以便动画重新播放
+        void mascot.offsetWidth;
+        mascot.classList.add('is-poke');
+        window.clearTimeout(pokeTimer);
+        pokeTimer = window.setTimeout(() => mascot.classList.remove('is-poke'), 620);
+      });
+
+      closeBtn?.addEventListener('click', () => {
+        try {
+          localStorage.setItem(HIDE_KEY, String(Date.now()));
+        } catch {
+          /* 忽略 */
+        }
+        bubble?.classList.remove('is-on');
+        mascot.classList.add('is-gone');
+        window.setTimeout(() => mascot.remove(), 280);
+      });
+
+      window.setTimeout(() => {
+        mascot.classList.add('is-ready');
+        say(greeting(), 4600);
+      }, 1100);
+
+      if (!reduceMotion) {
+        window.setInterval(() => {
+          if (document.visibilityState !== 'visible') return;
+          if (mascot.matches(':hover') || mascot.matches(':focus-within')) return;
+          say(pick(), 3600);
+        }, 17000);
+      }
+    }
+  }
+</script>
+
+<style>
+  .mascot {
+    position: fixed;
+    right: 16px;
+    bottom: 10px;
+    z-index: 40;
+    width: 132px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .mascot.is-ready {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mascot.is-gone {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+
+  .mascot-dog {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mascot-dog:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 16px;
+  }
+
+  .mascot-dog svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    animation: bob 4.2s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+
+  .mascot:hover .mascot-dog svg {
+    animation-duration: 2.6s;
+  }
+
+  .tail {
+    transform-box: fill-box;
+    transform-origin: 8% 96%;
+    animation: wag 3.2s ease-in-out infinite;
+  }
+
+  .mascot:hover .tail {
+    animation-duration: 0.9s;
+  }
+
+  .head-group {
+    transform-box: fill-box;
+    transform-origin: 50% 92%;
+    transition: transform 0.25s ease;
+  }
+
+  .mascot:hover .head-group {
+    transform: rotate(-1.6deg);
+  }
+
+  .mascot.is-poke .head-group {
+    animation: head-tilt 0.6s ease;
+  }
+
+  .mascot-bubble {
+    position: absolute;
+    right: 4px;
+    bottom: calc(100% - 10px);
+    width: max-content;
+    max-width: 208px;
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    pointer-events: none;
+  }
+
+  .mascot-bubble::after {
+    content: '';
+    position: absolute;
+    right: 24px;
+    bottom: -6px;
+    width: 11px;
+    height: 11px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transform: rotate(45deg);
+  }
+
+  .mascot-bubble.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .mascot-close {
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .mascot:hover .mascot-close,
+  .mascot:focus-within .mascot-close {
+    opacity: 1;
+  }
+
+  .mascot-close:hover {
+    color: var(--danger);
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes wag {
+    0%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+
+  @keyframes head-tilt {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    30% {
+      transform: rotate(-5deg) scale(1.03);
+    }
+    60% {
+      transform: rotate(3deg) scale(0.99);
+    }
+    100% {
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .mascot {
+      right: 6px;
+      bottom: 4px;
+      width: 96px;
+    }
+
+    .mascot-bubble {
+      max-width: 158px;
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot-dog svg,
+    .tail,
+    .mascot.is-poke .head-group {
+      animation: none;
+    }
+  }
+</style>

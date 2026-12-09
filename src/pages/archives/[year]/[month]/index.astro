@@ -1,0 +1,44 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ArchiveList from '../../../../components/ArchiveList.astro';
+import { getPosts, groupByYear } from '../../../../lib/posts';
+import type { YearGroup } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const groups = groupByYear(await getPosts());
+  return groups.flatMap((yearGroup) =>
+    yearGroup.months.map((month) => ({
+      params: { year: yearGroup.year, month: month.month },
+      props: {
+        group: {
+          year: yearGroup.year,
+          posts: month.posts,
+          months: [month],
+        } satisfies YearGroup,
+        label: month.label,
+      },
+    })),
+  );
+}
+
+interface Props {
+  group: YearGroup;
+  label: string;
+}
+
+const { group, label } = Astro.props;
+const { year } = group;
+---
+
+<Base title={`${year} 年 ${label}的文章`} description={`${year} 年 ${label}发布的所有文章。`}>
+  <div class="wrap archive-wrap">
+    <header class="page-head">
+      <h1>{year} 年 {label}</h1>
+      <p class="desc">
+        本月 {group.posts.length} 篇。<a href={`/archives/${year}/`}>← {year} 年</a>
+      </p>
+    </header>
+
+    <ArchiveList groups={[group]} />
+  </div>
+</Base>

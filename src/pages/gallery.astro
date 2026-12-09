@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+
+const shots = [
+  { src: '/images/gallery-1.svg', caption: '窗边的光', alt: '窗台上落着午后的光' },
+  { src: '/images/gallery-2.svg', caption: '午后的街角', alt: '街角的老墙和影子' },
+  { src: '/images/gallery-3.svg', caption: '河边的路', alt: '沿河延伸的小路' },
+  { src: '/images/gallery-4.svg', caption: '夜晚的灯', alt: '夜里亮着的一盏路灯' },
+];
+---
+
+<Base title="图库" description="随手拍下的一些画面。">
+  <div class="wrap page-body">
+    <header class="page-head">
+      <h1>图库</h1>
+      <p class="desc">随手拍下的一些画面。点开可以看大图。</p>
+    </header>
+
+    <div class="gallery-grid">
+      {
+        shots.map((shot) => (
+          <figure class="shot-item">
+            <a href={shot.src} data-caption={shot.caption}>
+              <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="prose prose-page">
+      <h2>说明</h2>
+      <p>
+        这里的图大多是散步时随手拍的，构图谈不上，只是当时觉得应该留住那一秒的光。目前的几张还是占位插画，等拍到更满意的会陆续换掉。
+      </p>
+    </div>
+  </div>
+</Base>

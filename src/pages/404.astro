@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="页面走丢了" description="这个地址没有对应的页面。" noindex>
+  <div class="wrap">
+    <div class="not-found">
+      <div class="code" aria-hidden="true">404</div>
+      <h1>页面走丢了</h1>
+      <p>这个地址没有对应的页面。可能是链接写错了，也可能是文章已经搬家。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary" href="/">回到首页</a>
+        <a class="btn" href="/archives/">翻翻归档</a>
+      </div>
+    </div>
+  </div>
+</Base>

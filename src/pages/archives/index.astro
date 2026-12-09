@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArchiveList from '../../components/ArchiveList.astro';
+import { getPosts, groupByYear } from '../../lib/posts';
+
+const posts = await getPosts();
+const groups = groupByYear(posts);
+---
+
+<Base title="归档" description="按年份整理的全部文章。">
+  <div class="wrap archive-wrap">
+    <header class="page-head">
+      <h1>归档</h1>
+      <p class="desc">
+        共 {posts.length} 篇文章，按年份排列。也可以试试 <a href="/#q">搜索</a>。
+      </p>
+    </header>
+
+    <ArchiveList groups={groups} />
+  </div>
+</Base>

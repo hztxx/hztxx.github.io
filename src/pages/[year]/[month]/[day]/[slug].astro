@@ -1,0 +1,158 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { SITE } from '../../../../data/site';
+import {
+  dayOf,
+  fmtDate,
+  fmtDateCN,
+  getPosts,
+  monthOf,
+  postPath,
+  readingMinutes,
+  yearOf,
+} from '../../../../lib/posts';
+import type { Post } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: {
+      year: yearOf(post),
+      month: monthOf(post),
+      day: dayOf(post),
+      slug: post.id,
+    },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const posts = await getPosts();
+const index = posts.findIndex((item) => item.id === post.id);
+const older = posts[index + 1];
+const newer = posts[index - 1];
+
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const minutes = readingMinutes(post);
+const words = (post.body ?? '').replace(/\s+/g, '').length;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.summary,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+  publisher: { '@type': 'Person', name: SITE.author },
+  mainEntityOfPage: new URL(postPath(post), SITE.url).href,
+  keywords: post.data.tags.join(', '),
+  inLanguage: 'zh-CN',
+};
+---
+
+<Base title={post.data.title} description={post.data.summary} ogType="article">
+  <div class="wrap article-shell">
+    <article>
+      <a class="back" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H6M11 6l-6 6 6 6" />
+        </svg>
+        返回首页
+      </a>
+
+      <header class="article-head">
+        <div class="article-kicker">
+          <time datetime={fmtDate(post.data.date)}>{fmtDateCN(post.data.date)}</time>
+          <span class="sep">/</span>
+          <span>{minutes} 分钟</span>
+          <span class="sep">/</span>
+          <span>{words} 字</span>
+          {
+            post.data.tags.map((tag) => (
+              <>
+                <span class="tag">{tag}</span>
+              </>
+            ))
+          }
+        </div>
+
+        <h1>{post.data.title}</h1>
+        <p class="lead">{post.data.summary}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <nav class="post-nav" aria-label="上一篇 / 下一篇">
+        {
+          older && (
+            <a href={postPath(older)}>
+              <span class="dir">← 上一篇</span>
+              <strong>{older.data.title}</strong>
+            </a>
+          )
+        }
+        {
+          newer && (
+            <a class={older ? 'next' : ''} href={postPath(newer)}>
+              <span class="dir">下一篇 →</span>
+              <strong>{newer.data.title}</strong>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length >= 2 && (
+        <aside class="toc" aria-label="本文目录">
+          <p class="toc-title">目录</p>
+          <ol>
+            {toc.map((heading) => (
+              <li class={`depth-${heading.depth}`}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )
+    }
+  </div>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <script>
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+    const targets = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (targets.length) {
+      const setActive = (id: string) => {
+        for (const link of links) {
+          link.classList.toggle('is-active', link.hash === `#${id}`);
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          }
+        },
+        { rootMargin: '-72px 0px -68% 0px', threshold: 0 },
+      );
+
+      targets.forEach((target) => observer.observe(target));
+      setActive(targets[0].id);
+    }
+  </script>
+</Base>

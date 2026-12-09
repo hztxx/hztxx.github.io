@@ -1,0 +1,29 @@
+---
+// 右下角的 Live2D 看板娘。
+// 用的是 live2d-widget v1.0.1，资源全部自己托管在 public/live2d/，不请求 jsDelivr / GitHub。
+// 想换成别的手绘小狗看板娘：把 site.ts 里的 MASCOT 改成 'dog'。
+---
+
+<script is:inline>
+  (() => {
+    // 首屏让正文先渲染，浏览器空闲时再把看板娘请出来
+    const load = () => {
+      if (document.getElementById('live2d-autoload')) return;
+      // 手机窄屏会挡住正文；开了「减少动态效果」的用户也不打扰
+      if (window.matchMedia('(max-width: 768px)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const script = document.createElement('script');
+      script.id = 'live2d-autoload';
+      script.src = '/live2d/autoload.js';
+      script.async = true;
+      document.body.appendChild(script);
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(load, { timeout: 2500 });
+    } else {
+      window.addEventListener('load', () => window.setTimeout(load, 600));
+    }
+  })();
+</script>

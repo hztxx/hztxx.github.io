@@ -1,0 +1,84 @@
+/*!
+ * 本站对 live2d-widget 的样式微调（在 waifu.css 之后加载）
+ * 主要做三件事：挪到右下角、气泡放到头顶、深色模式下换配色。
+ */
+
+/* ---- 位置：默认是左下角，这里改到右下角 ---- */
+#waifu {
+  left: auto;
+  right: 0;
+}
+#waifu.waifu-active {
+  bottom: 0;
+}
+
+/* 「叫回看板娘」的小标签也跟着挪到右下角，默认藏在屏幕外，点过「再见」才露出来 */
+#waifu-toggle {
+  left: auto;
+  right: 0;
+  margin: 0 -100px 0 0;
+  justify-content: flex-start;
+  border-radius: 5px 0 0 5px;
+  transition: margin-right 1s;
+}
+#waifu-toggle.waifu-toggle-active {
+  margin-left: 0;
+  margin-right: -50px;
+}
+#waifu-toggle.waifu-toggle-active:hover {
+  margin-left: 0;
+  margin-right: -30px;
+}
+
+/* ---- 气泡：放到头顶，朝左展开，避免贴着屏幕边缘 ---- */
+#waifu-tips {
+  top: -78px;
+  right: 18px;
+  left: auto;
+  margin: 0;
+  width: 240px;
+}
+
+/* ---- 深色模式 ---- */
+[data-theme="dark"] #waifu-tips {
+  background-color: rgba(18, 26, 33, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color: #dbe5ec;
+}
+[data-theme="dark"] #waifu-tips span {
+  color: #4fc3a1;
+}
+[data-theme="dark"] #waifu-tool svg {
+  fill: #8ba3b5;
+}
+[data-theme="dark"] #waifu-tool svg:hover {
+  fill: #4fc3a1;
+}
+
+/* ---- 窄一些的桌面屏，缩小一点，别挡住正文 ---- */
+@media (max-width: 1180px) {
+  #live2d {
+    width: 240px;
+    height: 240px;
+  }
+  #waifu-tips {
+    top: -68px;
+    width: 210px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 960px) {
+  #live2d {
+    width: 200px;
+    height: 200px;
+  }
+  #waifu-tips {
+    top: -60px;
+    width: 190px;
+    font-size: 12px;
+    line-height: 22px;
+    min-height: 56px;
+  }
+}

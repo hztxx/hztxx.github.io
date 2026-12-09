@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="占位图：窗边的光">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf2ff"/>
+      <stop offset="0.55" stop-color="#c6dcfb"/>
+      <stop offset="1" stop-color="#9dc0f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g1)"/>
+  <circle cx="612" cy="128" r="86" fill="#ffffff" opacity="0.55"/>
+  <circle cx="612" cy="128" r="128" fill="#ffffff" opacity="0.22"/>
+  <path d="M0 430 Q200 372 400 414 T800 392 L800 600 L0 600 Z" fill="#ffffff" opacity="0.34"/>
+  <path d="M0 486 Q220 440 420 474 T800 456 L800 600 L0 600 Z" fill="#1f3f6b" opacity="0.10"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="56" y="104" font-size="22" letter-spacing="4" fill="#1f3f6b" opacity="0.55">01 / GALLERY</text>
+    <text x="56" y="500" font-size="46" font-weight="600" fill="#17324f">窗边的光</text>
+    <text x="56" y="536" font-size="18" letter-spacing="2" fill="#17324f" opacity="0.55">hztxx · 图库</text>
+  </g>
+</svg>

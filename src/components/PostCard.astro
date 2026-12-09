@@ -1,0 +1,41 @@
+---
+import type { Post } from '../lib/posts';
+import { fmtDate, postPath, readingMinutes } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  index: number;
+  /** 栅格宽度类：w-half / w-full，由列表页按最后一行数量计算 */
+  widthClass?: string;
+}
+
+const { post, index, widthClass = '' } = Astro.props;
+const { title, summary, date, tags } = post.data;
+const href = postPath(post);
+const minutes = readingMinutes(post);
+---
+
+<article class:list={['card', widthClass]} data-slug={post.id} data-tags={tags.join(',')}>
+  <div class="card-top">
+    <time datetime={date}>{fmtDate(date)}</time>
+    <span class="idx" aria-hidden="true">{String(index).padStart(2, '0')}</span>
+  </div>
+
+  <h3>
+    <a class="card-link" href={href}>{title}</a>
+  </h3>
+
+  <p class="excerpt">{summary}</p>
+
+  <div class="card-foot">
+    <ul class="tags" aria-label="标签">
+      {tags.slice(0, 3).map((tag) => <li>{tag}</li>)}
+    </ul>
+    <span class="read">
+      {minutes} 分钟
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h13M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+</article>
