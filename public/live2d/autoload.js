@@ -31,8 +31,8 @@ function loadExternalResource(url, type) {
 }
 
 (async () => {
-  // 手机上屏幕太窄，看板娘会挡住正文，就不加载了
-  if (window.matchMedia('(max-width: 768px)').matches) return;
+  // 320px 以下的屏幕实在放不下，直接放弃；手机端靠 site.css 缩到 150px
+  if (window.matchMedia('(max-width: 320px)').matches) return;
 
   // 避免图片资源跨域问题（换装、截图要用 canvas 取像素）
   const OriginalImage = window.Image;

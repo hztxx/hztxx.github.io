@@ -9,8 +9,8 @@
     // 首屏让正文先渲染，浏览器空闲时再把看板娘请出来
     const load = () => {
       if (document.getElementById('live2d-autoload')) return;
-      // 手机窄屏会挡住正文；开了「减少动态效果」的用户也不打扰
-      if (window.matchMedia('(max-width: 768px)').matches) return;
+      // 只有极窄的屏幕（<320px）才放弃；手机上会加载，靠 site.css 缩到 150px
+      if (window.matchMedia('(max-width: 320px)').matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const script = document.createElement('script');
