@@ -62,4 +62,6 @@ function loadExternalResource(url, type) {
 
   // 上游的 drag 只绑了鼠标事件，手机上补一层触摸支持
   await loadExternalResource(live2d_path + 'touch-drag.js', 'js');
+  // 拖到屏幕边缘时，把气泡推回视口内
+  await loadExternalResource(live2d_path + 'tips-anchor.js', 'js');
 })();

@@ -11,6 +11,9 @@
      气泡也跟着跑偏。fit-content 让宽高跟着画布走，left 优先于 right。 */
   width: fit-content;
   height: fit-content;
+  /* waifu.css 里只有 z-index: 1，会被页头（30）、吸顶工具栏（20）和卡片盖住；
+     40 站在正文之上、灯箱（60）之下 */
+  z-index: 40;
 }
 #waifu.waifu-active {
   bottom: 0;
@@ -24,6 +27,8 @@
   justify-content: flex-start;
   border-radius: 5px 0 0 5px;
   transition: margin-right 1s;
+  /* 和看板娘同一层，别被卡片压住 */
+  z-index: 39;
 }
 #waifu-toggle.waifu-toggle-active {
   margin-left: 0;
