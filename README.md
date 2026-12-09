@@ -100,7 +100,14 @@ public/          favicon、robots.txt、图片
 
 ## 部署
 
-推送到 `main` 分支后，`.github/workflows/pages.yml` 会自动构建并发布到 GitHub Pages。首次使用时在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
+站点在 <https://hztxx.github.io/>。推送到 `main` 后，`.github/workflows/pages.yml` 会构建并发布到 GitHub Pages。
+
+仓库 **Settings → Pages → Source** 必须是 **GitHub Actions**。如果这里是「Deploy from a branch」，
+每次推送除了本仓库的 workflow，还会多跑一个内置的 `pages build and deployment`（用 Jekyll 构建仓库根目录，
+对 Astro 工程必然失败），提交上就会挂一个红色的 ×，而真正的部署又轮不到 Actions 来做。
+改成 GitHub Actions 后，内置的那条就不再触发。
+
+改版前的 Hexo 站历史保留在分支 `legacy-hexo` 上，需要回滚可以 `git switch legacy-hexo`。
 
 ## 备份
 
