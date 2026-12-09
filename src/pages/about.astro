@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+
+const initial = (SITE.author || SITE.name).trim().charAt(0).toUpperCase();
 ---
 
 <Base title="关于" description={`关于 ${SITE.author}：一个喜欢把想法写下来的人。`}>
@@ -10,7 +12,15 @@ import { SITE } from '../data/site';
     </header>
 
     <div class="about-card">
-      <div class="about-avatar" aria-hidden="true">H</div>
+      {
+        SITE.avatar ? (
+          <img class="about-avatar about-avatar-photo" src={SITE.avatar} alt="" width="64" height="64" />
+        ) : (
+          <div class="about-avatar" aria-hidden="true">
+            {initial}
+          </div>
+        )
+      }
       <div>
         <h2>你好，我是 {SITE.author}</h2>
         <p>一个喜欢把想法写下来的人。</p>

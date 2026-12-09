@@ -7,6 +7,9 @@ interface Props {
 
 const { pathname } = Astro.props;
 
+// 头像没配就用作者名首字母当徽标
+const initial = (SITE.author || SITE.name).trim().charAt(0).toUpperCase();
+
 function isActive(href: string, path: string): boolean {
   if (href === '/') return path === '/';
   return path === href || path.startsWith(href);
@@ -16,7 +19,15 @@ function isActive(href: string, path: string): boolean {
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="/" aria-label={`${SITE.title} 首页`}>
-      <span class="brand-mark" aria-hidden="true">H</span>
+      {
+        SITE.avatar ? (
+          <img class="brand-mark brand-photo" src={SITE.avatar} alt="" width="32" height="32" />
+        ) : (
+          <span class="brand-mark" aria-hidden="true">
+            {initial}
+          </span>
+        )
+      }
       <span class="brand-text">
         <strong>{SITE.name}</strong>
         <small>// {SITE.tagline}</small>

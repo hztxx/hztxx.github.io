@@ -11,6 +11,9 @@ export const SITE = {
   github: 'https://github.com/hztxx',
   // 页头 GitHub 卡片实时拉取头像和昵称，拉不到就用这里的兜底
   githubUser: 'hztxx',
+  // 头像：把图片放到 public/images/ 下，这里填站点内路径，例如 '/images/avatar.png'。
+  // 留空则退回首字母徽标（author 的第一个字），页头和「关于」页同时生效。
+  avatar: '',
   locale: 'zh-CN',
   lang: 'zh-CN',
   motto: '先让代码跑起来，再让它跑得漂亮。',

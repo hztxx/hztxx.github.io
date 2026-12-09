@@ -226,6 +226,14 @@ button {
   box-shadow: var(--shadow-sm);
 }
 
+/* 换成图片头像时：铺满圆角方块，别让背景渐变透出来 */
+.brand-mark.brand-photo {
+  display: block;
+  padding: 0;
+  object-fit: cover;
+  background: var(--surface);
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -1553,6 +1561,13 @@ main {
   background: var(--surface);
   color: var(--accent);
   font: 700 26px/1 var(--mono);
+}
+
+.about-avatar.about-avatar-photo {
+  display: block;
+  padding: 0;
+  object-fit: cover;
+  background: var(--surface);
 }
 
 .about-card h2 {

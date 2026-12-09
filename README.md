@@ -52,6 +52,21 @@ public/live2d/
 > 手机上照常加载，只是靠 `site.css` 缩到 150px、工具栏只留一个「再见」按钮（触摸屏没有 hover）；
 > 屏幕窄于 320px、或用户开了「减少动态效果」时才不加载。
 
+## 换头像
+
+页头左上角的方标和「关于」页顶部的头像共用一个配置：
+
+1. 把图片放进 `public/images/`，例如 `public/images/avatar.png`（正方形、256×256 以上，PNG/WebP 都行）；
+2. 改 `src/data/site.ts` 里的 `avatar`：
+
+```ts
+avatar: '/images/avatar.png',
+```
+
+路径写站点内的绝对路径（以 `/` 开头），**不要**带 `public`。留空 `avatar: ''` 就退回首字母徽标（取 `author` 的第一个字），两种状态都是圆角方块、`object-fit: cover` 自动裁切。
+
+浏览器标签页上的图标是另一个文件：`public/favicon.svg`，直接覆盖它就行（`Base.astro` 里写死了 `/favicon.svg`，换名字要同步改那一行）。
+
 ## 本地开发
 
 需要 Node.js 18.17+（推荐 20 / 22）。
