@@ -136,3 +136,66 @@
     $container.removeClass('mobile-nav-on');
   });
 })(jQuery);
+
+  // Local search
+  (function () {
+    var input = document.getElementById('site-search-input');
+    var box = document.getElementById('search-results');
+    var index = [];
+    var loaded = false;
+    var timer = null;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function loadIndex() {
+      if (loaded) return Promise.resolve(index);
+      loaded = true;
+      return fetch('/search-index.json')
+        .then(function (response) { return response.json(); })
+        .then(function (data) { index = data || []; return index; })
+        .catch(function () { index = []; return index; });
+    }
+
+    function render(query) {
+      if (!box) return;
+      var q = query.trim().toLowerCase();
+      if (!q) {
+        box.innerHTML = '';
+        box.classList.remove('show');
+        return;
+      }
+      var matches = index.filter(function (item) {
+        return (item.title + ' ' + item.excerpt + ' ' + (item.tags || '').join(' ')).toLowerCase().indexOf(q) !== -1;
+      }).slice(0, 8);
+      if (!matches.length) {
+        box.innerHTML = '<div class="search-empty">没有找到相关内容</div>';
+        box.classList.add('show');
+        return;
+      }
+      box.innerHTML = matches.map(function (item) {
+        return '<a class="search-result-item" href="' + escapeHtml(item.url) + '">' +
+          '<strong>' + escapeHtml(item.title) + '</strong>' +
+          '<span>' + escapeHtml(item.excerpt) + '</span>' +
+          '</a>';
+      }).join('');
+      box.classList.add('show');
+    }
+
+    if (input && box) {
+      input.addEventListener('focus', loadIndex);
+      input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          loadIndex().then(function () { render(input.value); });
+        }, 120);
+      });
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest('#search-form-wrap')) box.classList.remove('show');
+      });
+    }
+  })();
+

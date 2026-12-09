@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" fill="#e0a458"/>
+  <circle cx="500" cy="90" r="58" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="560" cy="140" r="24" fill="rgba(255,255,255,0.12)"/>
+  <path d="M0 300 Q160 220 320 290 T640 260 L640 400 L0 400 Z" fill="rgba(255,255,255,0.14)"/>
+  <path d="M0 340 Q180 280 360 330 T640 310 L640 400 L0 400 Z" fill="rgba(0,0,0,0.12)"/>
+  <text x="32" y="58" font-family="sans-serif" font-size="28" font-weight="500" fill="#fff">夜晚的灯</text>
+  <text x="32" y="92" font-family="sans-serif" font-size="15" fill="rgba(255,255,255,0.78)">hztxx 的博客 · 图库</text>
+</svg>

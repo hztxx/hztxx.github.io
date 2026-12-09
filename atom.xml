@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>hztxx 的博客</title>
+  <link href="https://hztxx.github.io/"/>
+  <link rel="self" href="https://hztxx.github.io/atom.xml"/>
+  <id>https://hztxx.github.io/</id>
+  <updated>2026-12-09T00:00:00+08:00</updated>
+  <subtitle>记录学习、技术与生活的一些片段。</subtitle>
+  <entry>
+    <title>十二月第一周小结</title>
+    <link href="https://hztxx.github.io/2026/12/09/december-week-one/"/>
+    <id>https://hztxx.github.io/2026/12/09/december-week-one/</id>
+    <updated>2026-12-09T00:00:00+08:00</updated>
+    <summary>新博客上线后的第一周，把想法、行动和一点点杂乱的进展记下来。</summary>
+  </entry>
+  <entry>
+    <title>城市漫步：一组随手拍</title>
+    <link href="https://hztxx.github.io/2026/12/09/city-walk/"/>
+    <id>https://hztxx.github.io/2026/12/09/city-walk/</id>
+    <updated>2026-12-09T00:00:00+08:00</updated>
+    <summary>不赶路的一个下午，拍下一些普通但很值得记住的画面。</summary>
+  </entry>
+  <entry>
+    <title>让网页更舒服的三个 CSS 细节</title>
+    <link href="https://hztxx.github.io/2026/12/09/css-details/"/>
+    <id>https://hztxx.github.io/2026/12/09/css-details/</id>
+    <updated>2026-12-09T00:00:00+08:00</updated>
+    <summary>留白、对比和动效：不需要复杂框架，也能明显改善阅读体验。</summary>
+  </entry>
+  <entry>
+    <title>我的博客搭建记录</title>
+    <link href="https://hztxx.github.io/2026/12/09/build-blog/"/>
+    <id>https://hztxx.github.io/2026/12/09/build-blog/</id>
+    <updated>2026-12-09T00:00:00+08:00</updated>
+    <summary>从 GitHub Pages 到静态页面，记录这个博客是怎么一点点搭起来的。</summary>
+  </entry>
+  <entry>
+    <title>开站第一篇：为什么开始写博客</title>
+    <link href="https://hztxx.github.io/2026/05/21/hello-world/"/>
+    <id>https://hztxx.github.io/2026/05/21/hello-world/</id>
+    <updated>2026-05-21T00:00:00+08:00</updated>
+    <summary>这里原本只有一篇默认的 Hello World，现在它变成了这个博客真正的开始。</summary>
+  </entry>
+</feed>
