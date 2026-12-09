@@ -59,4 +59,7 @@ function loadExternalResource(url, type) {
     logLevel: 'warn',
     drag: true,
   });
+
+  // 上游的 drag 只绑了鼠标事件，手机上补一层触摸支持
+  await loadExternalResource(live2d_path + 'touch-drag.js', 'js');
 })();

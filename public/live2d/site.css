@@ -7,6 +7,10 @@
 #waifu {
   left: auto;
   right: 0;
+  /* 拖动后 widget 只写 left/top，若 right/bottom 还在，盒子会被拉成 cbWidth-left 那么大，
+     气泡也跟着跑偏。fit-content 让宽高跟着画布走，left 优先于 right。 */
+  width: fit-content;
+  height: fit-content;
 }
 #waifu.waifu-active {
   bottom: 0;
@@ -80,6 +84,13 @@
     font-size: 12px;
     line-height: 22px;
     min-height: 56px;
+  }
+}
+
+/* ---- 触摸设备：别让 #waifu:hover 的 20px 下移在点按时抖一下 ---- */
+@media (hover: none) {
+  #waifu:hover {
+    transform: none;
   }
 }
 
