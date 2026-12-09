@@ -199,3 +199,25 @@
     }
   })();
 
+  // Motto register
+  (function () {
+    var el = document.getElementById('motto-text');
+    if (!el) return;
+    var mottos = [
+      '先让代码跑起来，再让它跑得漂亮。',
+      '把复杂的问题拆成一个个可调试的小函数。',
+      'BUG 只是还没被理解的逻辑。',
+      '每一次编译通过，都是对耐心的最好回报。',
+      '时钟会停，但好奇心不会。'
+    ];
+    var i = 0;
+    window.setInterval(function () {
+      i = (i + 1) % mottos.length;
+      el.style.opacity = '0';
+      window.setTimeout(function () {
+        el.textContent = mottos[i];
+        el.style.opacity = '1';
+      }, 250);
+    }, 6000);
+  })();
+
