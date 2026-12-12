@@ -59,23 +59,82 @@
     const model = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: true });
     app.stage.addChild(model);
 
-    // 按容器大小等比缩放，脚底贴住底边、水平居中
+    const mw = model.internalModel.width || 1;
+    const mh = model.internalModel.height || 1;
+    let box = null; // 模型真正画出来的范围（本地坐标），量一次就够
+
+    // 按可见范围等比缩放：脚底贴底边、水平居中，容器里不留透明边
     const layout = () => {
       const w = app.renderer.width / app.renderer.resolution;
       const h = app.renderer.height / app.renderer.resolution;
-      const mw = model.internalModel.width || w;
-      const mh = model.internalModel.height || h;
-      const s = Math.min(w / mw, h / mh) * 0.96;
+      const bw = box ? box.w : mw;
+      const bh = box ? box.h : mh;
+      const s = Math.min(w / bw, h / bh) * 0.98;
       model.scale.set(s);
       try {
         model.anchor.set(0.5, 1);
       } catch (e) {
         model.pivot.set(mw / 2, mh);
       }
-      model.x = w / 2;
-      model.y = h;
+      if (box) {
+        model.x = w / 2 - (box.x + box.w / 2 - mw / 2) * s;
+        model.y = h - (box.y + box.h - mh) * s;
+      } else {
+        model.x = w / 2;
+        model.y = h;
+      }
     };
     layout();
+
+    // 先渲染一帧，读像素找出小狗实际占的区域，把透明边裁掉
+    try {
+      app.renderer.render(app.stage);
+      const res = app.renderer.resolution;
+      const gl = app.renderer.gl;
+      const W = app.view.width;
+      const H = app.view.height;
+      const buf = new Uint8Array(W * H * 4);
+      gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      let minX = W;
+      let minY = H;
+      let maxX = -1;
+      let maxY = -1;
+      for (let y = 0; y < H; y++) {
+        const row = y * W * 4;
+        for (let x = 0; x < W; x++) {
+          if (buf[row + x * 4 + 3] > 6) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX > minX && maxY > minY) {
+        const s0 = model.scale.x;
+        const left = minX / res;
+        const top = (H - 1 - maxY) / res;
+        const wpx = (maxX - minX + 1) / res;
+        const hpx = (maxY - minY + 1) / res;
+        box = {
+          x: (left - model.x) / s0 + mw / 2,
+          y: (top - model.y) / s0 + mh,
+          w: wpx / s0,
+          h: hpx / s0,
+        };
+        // 容器收到小狗那么大，再按屏宽给一个合适的可见高度
+        const targetH =
+          window.innerWidth >= 960 ? 200 : window.innerWidth >= 768 ? 170 : 140;
+        const k = targetH / hpx;
+        root.style.width = Math.round(wpx * k) + 'px';
+        root.style.height = Math.round(targetH) + 'px';
+        app.renderer.resize(root.clientWidth, root.clientHeight);
+        layout();
+      }
+    } catch (e) {
+      /* 读不到像素就维持原来的尺寸 */
+    }
+
     app.renderer.on('resize', layout);
 
     // 拖动：整块挪位置；没挪动则算“点一下”，播摸头动作
