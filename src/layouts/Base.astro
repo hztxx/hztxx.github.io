@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import DogMascot from '../components/DogMascot.astro';
 import Live2DMascot from '../components/Live2DMascot.astro';
+import MusicCard from '../components/MusicCard.astro';
 import { SITE, MASCOT } from '../data/site';
 
 interface Props {
@@ -82,6 +83,7 @@ const pageTitle = title === SITE.title ? title : `${title} · ${SITE.name}`;
     <SiteFooter />
     {MASCOT === 'dog' && <DogMascot />}
     {MASCOT === 'live2d' && <Live2DMascot />}
+    <MusicCard />
 
     <!-- 图库灯箱：点击任意 [data-caption] 链接时打开 -->
     <dialog class="lightbox" id="lightbox" aria-label="图片预览">
