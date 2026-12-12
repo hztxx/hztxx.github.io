@@ -1,20 +1,20 @@
----
+﻿---
 // 右下角是看板娘，这块音乐卡片放左下角，两者互不打扰。
 const tracks = [
   {
-    src: '/music/afternoon-in-a.mp3',
-    title: '午后的 A 大调',
-    artist: '本站合成 · CC0',
+    src: '/music/the-sound-of-the-mountains.mp3',
+    title: 'The Sound of the Mountains',
+    artist: 'Niki Reiser ·《海蒂和爷爷》',
   },
   {
-    src: '/music/thin-fog-in-d.mp3',
-    title: 'D 小调 · 薄雾',
-    artist: '本站合成 · CC0',
+    src: '/music/stay-alive.mp3',
+    title: 'Stay Alive',
+    artist: 'José González ·《白日梦想家》',
   },
   {
-    src: '/music/lamplight-in-f.mp3',
-    title: 'F 大调 · 晚灯',
-    artist: '本站合成 · CC0',
+    src: '/music/track-2248550414.mp3',
+    title: '未命名 · 2248550414',
+    artist: '待补',
   },
 ];
 ---
@@ -77,7 +77,7 @@ const tracks = [
     </div>
 
     <p class="music-credit">
-      三段氛围垫音，本站合成 · 可自由使用
+      三首私人收藏 · 仅供站内试听
     </p>
 
     <audio id="music-audio" preload="metadata"></audio>
@@ -439,14 +439,14 @@ const tracks = [
       audio.play().catch(() => {});
     });
     audio.addEventListener('loadedmetadata', () => {
-      timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
+      timeEl.textContent = `0:00 / ${fmt(Math.round(audio.duration))}`;
       bar.setAttribute('aria-valuemax', '100');
     });
     audio.addEventListener('timeupdate', () => {
       const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
       fill.style.width = `${p}%`;
       bar.setAttribute('aria-valuenow', String(Math.round(p)));
-      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(audio.duration))}`;
     });
 
     const seek = (clientX: number) => {
