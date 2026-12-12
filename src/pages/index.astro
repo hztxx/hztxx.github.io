@@ -161,9 +161,11 @@ const latest = posts[0] ? fmtDate(posts[0].data.date).slice(5) : '—';
   </div>
 
   <script>
-    const grid = document.getElementById('posts');
+    const initIndex = () => {
+      const grid = document.getElementById('posts');
 
-    if (grid) {
+      if (!grid || grid.dataset.ready === '1') return;
+      grid.dataset.ready = '1';
       const chips = Array.from(document.querySelectorAll('.chip'));
       const input = document.getElementById('q');
       const clearBtn = document.getElementById('q-clear');
@@ -277,6 +279,9 @@ const latest = posts[0] ? fmtDate(posts[0].data.date).slice(5) : '—';
         event.preventDefault();
         input?.focus();
       });
-    }
+    };
+
+    document.addEventListener('astro:page-load', initIndex);
+    initIndex();
   </script>
 </Base>

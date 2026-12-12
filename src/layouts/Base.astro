@@ -7,6 +7,7 @@ import DogMascot from '../components/DogMascot.astro';
 import Live2DMascot from '../components/Live2DMascot.astro';
 import MusicCard from '../components/MusicCard.astro';
 import { SITE, MASCOT } from '../data/site';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   /** 页面标题；首页传站点标题 */
@@ -31,6 +32,7 @@ const pageTitle = title === SITE.title ? title : `${title} · ${SITE.name}`;
 <!doctype html>
 <html lang={SITE.lang} data-theme="light">
   <head>
+    <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
@@ -95,45 +97,55 @@ const pageTitle = title === SITE.title ? title : `${title} · ${SITE.name}`;
     </dialog>
 
     <script>
-      const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
-      const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
-      const cap = document.getElementById('lightbox-cap');
+      // 灯箱用事件委托 + 每次现查元素，客户端路由换页后依然有效
+      const $ = (id: string) => document.getElementById(id);
 
-      function close() {
-        dialog?.close();
-      }
+      // 打开灯箱：捕获阶段拦下，别让客户端路由把图片当成页面跳走
+      document.addEventListener(
+        'click',
+        (event) => {
+          const target = event.target as HTMLElement | null;
+          if (!target) return;
+
+          const link = target.closest<HTMLAnchorElement>('a[data-caption]');
+          if (!link) return;
+
+          const dialog = $('lightbox') as HTMLDialogElement | null;
+          const img = $('lightbox-img') as HTMLImageElement | null;
+          if (!dialog || !img) return;
+
+          const source = link.querySelector('img');
+          if (!source) return;
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          img.src = link.getAttribute('href') ?? source.src;
+          img.alt = source.alt;
+          const cap = $('lightbox-cap');
+          if (cap) cap.textContent = link.dataset.caption ?? source.alt;
+          dialog.showModal();
+        },
+        true,
+      );
 
       document.addEventListener('click', (event) => {
         const target = event.target as HTMLElement | null;
         if (!target) return;
-
-        if (target.closest('[data-close]')) {
-          close();
-          return;
-        }
-
-        const link = target.closest<HTMLAnchorElement>('a[data-caption]');
-        if (!link || !dialog || !img) return;
-
-        const source = link.querySelector('img');
-        if (!source) return;
-
-        event.preventDefault();
-        img.src = link.getAttribute('href') ?? source.src;
-        img.alt = source.alt;
-        if (cap) cap.textContent = link.dataset.caption ?? source.alt;
-        dialog.showModal();
+        const dialog = $('lightbox') as HTMLDialogElement | null;
+        if (!dialog) return;
+        if (target.closest('[data-close]') || target === dialog) dialog.close();
       });
 
-      // 点背景关掉
-      dialog?.addEventListener('click', (event) => {
-        if (event.target === dialog) close();
-      });
-
-      // Esc 由浏览器原生处理，这里只兜底清空
-      dialog?.addEventListener('close', () => {
-        if (img) img.src = '';
-      });
+      // 关闭后清空，避免下一次打开闪一下旧图
+      document.addEventListener(
+        'close',
+        () => {
+          const img = $('lightbox-img') as HTMLImageElement | null;
+          if (img) img.src = '';
+        },
+        true,
+      );
     </script>
   </body>
 </html>

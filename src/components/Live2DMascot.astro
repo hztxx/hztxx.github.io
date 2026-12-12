@@ -4,12 +4,12 @@
 // 想换成别的小动物（比如狗）：把 src/data/site.ts 里的 MASCOT 改成 'dog'。
 ---
 
-<div id="wanko" class="wanko-mascot" aria-hidden="true">
+<div id="wanko" class="wanko-mascot" aria-hidden="true" transition:persist>
   <canvas></canvas>
   <button class="wanko-close" type="button" aria-label="收起看板娘">×</button>
 </div>
 
-<button class="wanko-restore" id="wanko-restore" type="button" aria-label="请回茶杯犬" title="请回茶杯犬" hidden>
+<button class="wanko-restore" id="wanko-restore" type="button" aria-label="请回茶杯犬" title="请回茶杯犬" hidden transition:persist>
   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
     <ellipse cx="12" cy="16" rx="4.4" ry="3.8" />
     <ellipse cx="6.2" cy="10.4" rx="1.9" ry="2.3" transform="rotate(-16 6.2 10.4)" />
@@ -135,6 +135,8 @@
 
 <script is:inline>
   (() => {
+    if (window.__wankoWired) return;
+    window.__wankoWired = true;
     const root = document.getElementById('wanko');
     if (!root) return;
 

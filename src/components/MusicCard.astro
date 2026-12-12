@@ -19,7 +19,7 @@ const tracks = [
 ];
 ---
 
-<div class="music" id="music" data-tracks={JSON.stringify(tracks)}>
+<div class="music" id="music" transition:persist data-tracks={JSON.stringify(tracks)}>
   <button
     class="music-fab"
     type="button"
@@ -340,7 +340,8 @@ const tracks = [
 
 <script>
   const root = document.getElementById('music');
-  if (root) {
+  if (root && root.dataset.musicReady !== '1') {
+    root.dataset.musicReady = '1';
     const tracks = JSON.parse(root.dataset.tracks || '[]');
     const fab = document.getElementById('music-fab') as HTMLButtonElement;
     const panel = document.getElementById('music-panel') as HTMLElement;
@@ -512,8 +513,7 @@ const tracks = [
         },
         { once: true },
       );
-      open();
-      if (saved.playing) audio.play().catch(() => syncPlaying(false));
+      // 只记住听到哪儿，不擅自展开、不擅自播放
     }
   }
 </script>

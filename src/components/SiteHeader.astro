@@ -68,25 +68,32 @@ function isActive(href: string, path: string): boolean {
 <script is:inline>
   (function () {
     var root = document.documentElement;
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
 
-    function sync() {
-      btn.dataset.mode = root.dataset.theme === 'dark' ? 'dark' : 'light';
-      btn.setAttribute(
-        'aria-label',
-        root.dataset.theme === 'dark' ? '切换到浅色' : '切换到深色',
-      );
+    function wire() {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn || btn.dataset.wired === '1') return;
+      btn.dataset.wired = '1';
+
+      function sync() {
+        btn.dataset.mode = root.dataset.theme === 'dark' ? 'dark' : 'light';
+        btn.setAttribute(
+          'aria-label',
+          root.dataset.theme === 'dark' ? '切换到浅色' : '切换到深色',
+        );
+      }
+
+      sync();
+      btn.addEventListener('click', function () {
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        sync();
+      });
     }
 
-    sync();
-    btn.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {}
-      sync();
-    });
+    document.addEventListener('astro:page-load', wire);
+    wire();
   })();
 </script>
