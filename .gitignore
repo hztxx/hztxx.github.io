@@ -20,3 +20,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# 本地截图（设计对比用）
+.shots/
