@@ -1,29 +1,122 @@
 ---
-// 右下角的 Live2D 看板娘。
-// 用的是 live2d-widget v1.0.1，资源全部自己托管在 public/live2d/，不请求 jsDelivr / GitHub。
-// 想换成别的手绘小狗看板娘：把 site.ts 里的 MASCOT 改成 'dog'。
+// 右下角的看板娘：Wanko Romochi（Live2D 官方示例模型）
+// 资源全部自托管在 public/live2d/ 下，不请求任何外部 CDN。
+// 想换成别的小动物（比如狗）：把 src/data/site.ts 里的 MASCOT 改成 'dog'。
 ---
+
+<div id="wanko" class="wanko-mascot" aria-hidden="true">
+  <canvas></canvas>
+  <button class="wanko-close" type="button" aria-label="收起看板娘">×</button>
+</div>
+
+<style is:inline>
+  #wanko {
+    position: fixed;
+    right: 8px;
+    bottom: 0;
+    width: 260px;
+    height: 325px;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  #wanko.is-ready {
+    opacity: 1;
+  }
+  #wanko canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+  }
+  #wanko.is-dragging canvas {
+    cursor: grabbing;
+  }
+  #wanko .wanko-close {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 24, 20, 0.35);
+    color: #f4f2ea;
+    font: 400 15px/22px system-ui, sans-serif;
+    opacity: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  #wanko:hover .wanko-close {
+    opacity: 1;
+  }
+  @media (max-width: 1180px) {
+    #wanko {
+      width: 210px;
+      height: 265px;
+    }
+  }
+  @media (max-width: 960px) {
+    #wanko {
+      width: 180px;
+      height: 225px;
+    }
+  }
+  @media (max-width: 768px) {
+    #wanko {
+      width: 150px;
+      height: 190px;
+    }
+    #wanko .wanko-close {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 380px) {
+    #wanko {
+      display: none;
+    }
+  }
+</style>
 
 <script is:inline>
   (() => {
-    // 首屏让正文先渲染，浏览器空闲时再把看板娘请出来
-    const load = () => {
-      if (document.getElementById('live2d-autoload')) return;
-      // 只有极窄的屏幕（<320px）才放弃；手机上会加载，靠 site.css 缩到 150px
-      if (window.matchMedia('(max-width: 320px)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.getElementById('wanko');
+    if (!root) return;
 
-      const script = document.createElement('script');
-      script.id = 'live2d-autoload';
-      script.src = '/live2d/autoload.js';
-      script.async = true;
-      document.body.appendChild(script);
+    let hidden = false;
+    try {
+      hidden = sessionStorage.getItem('wanko:hidden') === '1';
+    } catch (e) {
+      /* 隐私模式下忽略 */
+    }
+    if (hidden) {
+      root.remove();
+      return;
+    }
+
+    // 尊重系统的“减少动态效果”，也跳过极窄屏幕
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 380px)').matches) return;
+
+    const boot = () => {
+      if (document.getElementById('wanko-script')) return;
+      const s = document.createElement('script');
+      s.id = 'wanko-script';
+      s.src = '/live2d/wanko.js';
+      s.async = true;
+      document.body.appendChild(s);
     };
 
+    // 首屏先让正文渲染，空闲时再把看板娘请出来
     if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(load, { timeout: 2500 });
+      window.requestIdleCallback(boot, { timeout: 2500 });
     } else {
-      window.addEventListener('load', () => window.setTimeout(load, 600));
+      window.addEventListener('load', () => window.setTimeout(boot, 600));
     }
   })();
 </script>
