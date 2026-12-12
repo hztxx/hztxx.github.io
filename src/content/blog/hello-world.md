@@ -4,7 +4,6 @@ date: 2026-05-21
 summary: 原先只有一行 Hello World，如今，它成为这个博客的序章。
 tags:
   - 随笔
-  - 开站
 order: 1
 ---
 
