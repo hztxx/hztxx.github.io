@@ -10,6 +10,9 @@
 (() => {
   'use strict';
 
+  if (window.__wankoBoot) return;
+  window.__wankoBoot = true;
+
   const root = document.getElementById('wanko');
   if (!root || root.dataset.booted === '1') return;
   root.dataset.booted = '1';
