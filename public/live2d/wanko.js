@@ -123,8 +123,8 @@
           h: hpx / s0,
         };
         // 容器收到小狗那么大，再按屏宽给一个合适的可见高度
-        const targetH =
-          window.innerWidth >= 960 ? 200 : window.innerWidth >= 768 ? 170 : 140;
+        const vw = window.innerWidth;
+        const targetH = vw < 480 ? 120 : vw >= 960 ? 200 : vw >= 768 ? 170 : 140;
         const k = targetH / hpx;
         root.style.width = Math.round(wpx * k) + 'px';
         root.style.height = Math.round(targetH) + 'px';
