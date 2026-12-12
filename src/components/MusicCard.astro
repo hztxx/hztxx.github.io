@@ -432,7 +432,7 @@ const tracks = [
       if (wasPlaying) audio.play().catch(() => {});
     });
 
-    audio.addEventListener('play', () => syncPlaying(true));
+    audio.addEventListener('playing', () => syncPlaying(true));
     audio.addEventListener('pause', () => syncPlaying(false));
     audio.addEventListener('ended', () => {
       setTrack(index + 1);
