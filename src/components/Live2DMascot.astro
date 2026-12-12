@@ -9,6 +9,16 @@
   <button class="wanko-close" type="button" aria-label="收起看板娘">×</button>
 </div>
 
+<button class="wanko-restore" id="wanko-restore" type="button" aria-label="请回茶杯犬" title="请回茶杯犬" hidden>
+  <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+    <ellipse cx="12" cy="16" rx="4.4" ry="3.8" />
+    <ellipse cx="6.2" cy="10.4" rx="1.9" ry="2.3" transform="rotate(-16 6.2 10.4)" />
+    <ellipse cx="17.8" cy="10.4" rx="1.9" ry="2.3" transform="rotate(16 17.8 10.4)" />
+    <ellipse cx="9.4" cy="6.7" rx="1.6" ry="2.1" transform="rotate(-8 9.4 6.7)" />
+    <ellipse cx="14.6" cy="6.7" rx="1.6" ry="2.1" transform="rotate(8 14.6 6.7)" />
+  </svg>
+</button>
+
 <style is:inline>
   #wanko {
     position: fixed;
@@ -81,6 +91,46 @@
       display: none;
     }
   }
+
+  #wanko {
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  #wanko.is-hidden {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    pointer-events: none;
+  }
+
+  .wanko-restore {
+    position: fixed;
+    right: 22px;
+    bottom: 20px;
+    z-index: 41;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border, #e3e1d7);
+    border-radius: 50%;
+    background: var(--surface, #fffefa);
+    color: var(--muted, #5c645e);
+    box-shadow: var(--shadow-sm, 0 1px 0 rgba(0, 0, 0, 0.04));
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .wanko-restore:hover {
+    color: var(--accent, #0f7a5a);
+    border-color: var(--accent-line, rgba(15, 122, 90, 0.3));
+    transform: translateY(-1px);
+  }
 </style>
 
 <script is:inline>
@@ -88,20 +138,7 @@
     const root = document.getElementById('wanko');
     if (!root) return;
 
-    let hidden = false;
-    try {
-      hidden = sessionStorage.getItem('wanko:hidden') === '1';
-    } catch (e) {
-      /* 隐私模式下忽略 */
-    }
-    if (hidden) {
-      root.remove();
-      return;
-    }
-
-    // 尊重系统的“减少动态效果”，也跳过极窄屏幕
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(max-width: 380px)').matches) return;
+    const chip = document.getElementById('wanko-restore');
 
     const boot = () => {
       if (document.getElementById('wanko-script')) return;
@@ -111,6 +148,42 @@
       s.async = true;
       document.body.appendChild(s);
     };
+
+    // 收起之后留一颗小脚印，点一下就把她请回来
+    const reveal = () => {
+      try {
+        sessionStorage.removeItem('wanko:hidden');
+      } catch (e) {
+        /* 隐私模式下忽略 */
+      }
+      root.classList.remove('is-hidden');
+      if (chip) chip.hidden = true;
+      boot();
+    };
+
+    if (chip) chip.addEventListener('click', reveal);
+
+    let hidden = false;
+    try {
+      hidden = sessionStorage.getItem('wanko:hidden') === '1';
+    } catch (e) {
+      /* 隐私模式下忽略 */
+    }
+    if (hidden) {
+      root.classList.add('is-hidden');
+      if (chip) chip.hidden = false;
+      return;
+    }
+
+    // 尊重系统的“减少动态效果”，也跳过极窄屏幕
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.remove();
+      return;
+    }
+    if (window.matchMedia('(max-width: 380px)').matches) {
+      root.remove();
+      return;
+    }
 
     // 首屏先让正文渲染，空闲时再把看板娘请出来
     if ('requestIdleCallback' in window) {

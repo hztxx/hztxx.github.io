@@ -133,7 +133,9 @@
 
   closeBtn &&
     closeBtn.addEventListener('click', () => {
-      root.remove();
+      root.classList.add('is-hidden');
+      const chip = document.getElementById('wanko-restore');
+      if (chip) chip.hidden = false;
       try {
         sessionStorage.setItem('wanko:hidden', '1');
       } catch (e) {
