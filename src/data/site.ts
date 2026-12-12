@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'hztxx 的博客',
   title: 'hztxx 的博客',
-  subtitle: '记录学习、技术与生活的一些片段。',
+  subtitle: '不求章句完备，只记一念所至。',
   description: '记录学习、技术与生活的一些片段。',
   author: 'hztxx',
   // 页头品牌下面那行小字
