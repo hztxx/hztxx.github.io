@@ -7,7 +7,8 @@ export const SITE = {
   author: 'hztxx',
   // 页头品牌下面那行小字
   tagline: 'log.txt',
-  url: 'https://hztxx.github.io',
+  // 站点地址：跟着 astro.config.mjs 的 site 走，迁移域名时只需设 SITE_URL 环境变量
+  url: import.meta.env.SITE || 'https://hztxx.github.io',
   github: 'https://github.com/hztxx',
   // 页头 GitHub 卡片实时拉取头像和昵称，拉不到就用这里的兜底
   githubUser: 'hztxx',
