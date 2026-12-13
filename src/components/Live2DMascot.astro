@@ -187,8 +187,19 @@
       return;
     }
 
-    // 首屏先让正文渲染，空闲时再把看板娘请出来
-    if ('requestIdleCallback' in window) {
+    // 省流量模式直接不加载（省下约 700KB）
+    const conn = navigator.connection || {};
+    if (conn.saveData) {
+      root.remove();
+      return;
+    }
+
+    // 首屏先让正文渲染，空闲时再把看板娘请出来；弱网和手机上再等久一点
+    const weak = conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g';
+    const delay = weak ? 9000 : window.innerWidth <= 768 ? 3000 : 0;
+    if (delay) {
+      window.setTimeout(boot, delay);
+    } else if ('requestIdleCallback' in window) {
       window.requestIdleCallback(boot, { timeout: 2500 });
     } else {
       window.addEventListener('load', () => window.setTimeout(boot, 600));
