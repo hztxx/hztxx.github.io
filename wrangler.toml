@@ -1,0 +1,9 @@
+# Cloudflare Workers 静态资源部署配置。
+# Cloudflare 面板里点“部署”时会执行：npm run build && npx wrangler deploy
+# 注意：name 必须和面板里的“项目名称”一致，否则会多建一个 Worker。
+name = "hztxx-blog"
+compatibility_date = "2026-12-13"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
