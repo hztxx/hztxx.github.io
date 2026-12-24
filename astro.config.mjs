@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 // GitHub Pages 项目站点挂在根路径 https://hztxx.github.io/，因此不需要 base。
 // trailingSlash: 'always' 让产物是 /2026/12/09/slug/index.html，
@@ -12,6 +14,8 @@ export default defineConfig({
   trailingSlash: 'always',
   prefetch: true,
   markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       wrap: true,

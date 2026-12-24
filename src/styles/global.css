@@ -1288,6 +1288,18 @@ main {
   font-size: inherit;
 }
 
+/* KaTeX 公式：行内跟随正文字号，块级公式窄屏可横向滚动 */
+.prose .katex {
+  font-size: 1.08em;
+}
+
+.prose .katex-display {
+  margin: 1.3em 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* Shiki 双主题：代码卡片在浅色/深色下都是深底（--code-bg），
    所以统一取 --shiki-dark 的亮色 token；--shiki-light 是深色字，
    压在深底上就成黑底黑字了。span 上带内联 color，必须 !important 才盖得住。 */
